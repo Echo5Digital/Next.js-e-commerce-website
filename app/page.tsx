@@ -1,0 +1,17 @@
+import Link from "next/link";
+import { ArrowRight, Truck, ShieldCheck, RefreshCw } from "lucide-react";
+import { prisma } from "@/lib/prisma";
+import { ProductCard } from "@/components/product-card";
+
+export const dynamic = "force-dynamic";
+export default async function Home() {
+  const products = await prisma.product.findMany({ orderBy: { createdAt: "desc" }, take: 8 });
+  return <main>
+    <section className="hero"><div className="container hero-grid"><div className="hero-copy"><p className="eyebrow">THE EVERYDAY EDIT — VOL. 04</p><h1>Make room for<br/><em>better things.</em></h1><p className="hero-desc">Thoughtful objects, considered details and everyday essentials designed to make life feel a little more intentional.</p><div className="hero-actions"><Link className="btn btn-dark" href="#shop">Explore the collection <ArrowRight size={17}/></Link><Link className="text-link" href="#story">Our approach</Link></div><div className="hero-note"><span className="note-line"/> Designed for real life. Made to last.</div></div><div className="hero-visual"><img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=1400&q=90" alt="Minimal homeware and thoughtful everyday objects"/><div className="floating-note"><span>THE NEW COLLECTION</span><strong>Simple forms.<br/>Lasting feeling.</strong></div></div></div></section>
+    <section className="benefits"><div className="container benefit-grid"><div><Truck/><span><b>Complimentary shipping</b><small>On orders over $100</small></span></div><div><ShieldCheck/><span><b>Thoughtfully selected</b><small>Quality in every detail</small></span></div><div><RefreshCw/><span><b>Easy returns</b><small>30 days to decide</small></span></div></div></section>
+    <section className="section container" id="shop"><div className="section-heading"><div><p className="eyebrow">CURATED FOR YOU</p><h2>Considered essentials</h2><p className="muted">The pieces you'll reach for, every day.</p></div><Link className="text-link" href="#shop">Shop all products <ArrowRight size={16}/></Link></div><div className="product-grid">{products.map(product => <ProductCard key={product.id} product={product}/>)}</div></section>
+    <section className="collection-band" id="collections"><div className="container collection-inner"><div><p className="eyebrow">A MORE MINDFUL HOME</p><h2>Small details.<br/><em>Big difference.</em></h2><p>Bring a little more intention to the spaces and rituals that make up your day.</p><Link className="btn btn-light" href="#shop">Discover home essentials <ArrowRight size={17}/></Link></div><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Warm modern living room"/></div></section>
+    <section className="story container" id="story"><p className="eyebrow">THE FORMA POINT OF VIEW</p><h2>Less, but <em>better.</em></h2><p>We believe the things we live with should earn their place. That's why we look for honest materials, useful design and details that feel right — today and years from now.</p></section>
+    <section className="newsletter"><div className="container newsletter-inner"><div><p className="eyebrow">NOTES FROM FORMA</p><h2>A little inspiration,<br/>straight to your inbox.</h2></div><form action="#"><input type="email" placeholder="Your email address" aria-label="Email address"/><button className="btn btn-dark" type="button">Join the list <ArrowRight size={16}/></button></form></div></section>
+  </main>;
+}
